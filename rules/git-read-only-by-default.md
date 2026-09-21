@@ -21,6 +21,9 @@ They escape by default: a git command whose target directory is not a repo walks
 session's repo. So fence such a script with `GIT_CEILING_DIRECTORIES`, verify the target is that
 repo's root, and abort on the first failed setup step.
 
+Also exempt: the `git add` + `git commit` closing a completed implementation cycle, in a project
+whose governing doc asks for it. Nothing else above is covered — not amend, not push.
+
 Never run history-rewriting or discarding commands without an instruction naming that command (e.g.
 `reset --hard`, `clean -fd`, `push --force*`).
 

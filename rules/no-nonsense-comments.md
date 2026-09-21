@@ -29,6 +29,10 @@ about non-obvious failure or ordering needs.
 — standard-practice rationale doesn't qualify, nor does a workaround's why unless the code can't
 reveal it (an upstream bug, a ticket, a hidden side effect).
 
+**Each comment must stand alone.** Where rationale also lives in a doc, the comment states the
+fact itself; a pointer to that doc is not a substitute and does not belong in the code. Cite an
+external reference only alongside the fact, never in place of it.
+
 Comments you do write must sound like a colleague typed them, not an AI: actually invoke the
 `use-conversational-language` skill and follow its conventions — reciting them from memory does
 not count. Not installed: write plain prose instead, no dashes and no AI tells.

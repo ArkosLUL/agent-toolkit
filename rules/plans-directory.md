@@ -1,20 +1,24 @@
 ---
 name: plans-directory
-description: Where to save planning documents.
+description: Where to save planning documents, and saving them automatically on plan-mode exit.
 ---
 
 Save planning documents — plan, design, requirements, investigation, etc. — in the project's
 planning directory: the one named in its governing docs (AGENTS.md, …) or already unambiguously in
-use. When none is evident, fall back to the project-relative `.agents/plans/`.
+use. When none is evident, fall back to the project-relative `docs/`.
 
 Each task gets a kebab-case slug (`some-task`); if bound to a ticket (Jira, GitHub, ADO, …), prefix
 the ticket id (`1234-some-task`). Each slug gets its own directory, and each document an UPPERCASE
 type suffix naming its kind:
 
 ```
-.agents/plans/1234-some-task/1234-some-task.PLAN.md
-.agents/plans/1234-some-task/1234-some-task.REQUIREMENTS.md
+docs/1234-some-task/1234-some-task.PLAN.md
+docs/1234-some-task/1234-some-task.REQUIREMENTS.md
 ```
 
+Where the directory already holds planning documents, match their layout and naming instead.
 Related tickets that hang off one parent/epic may instead share that parent's directory, each
 document keeping its own `<id>-<slug>` base.
+
+Plan mode blocks writes, so a plan can only be saved once ExitPlanMode is approved: write it there
+first, before any implementation work.

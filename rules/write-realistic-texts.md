@@ -15,6 +15,8 @@ however conversational they sound.
 Documentation (README and similar) is out of scope for the voice rule: written prose conventions
 apply there, not conversational voice.
 
+In scope too: CVs, cover letters, profile bios. Living in a formal document exempts no such text.
+
 Agent-facing texts (plans, analyses, specs, skills, rules) are exempt; there, completeness and
 unambiguity beat brevity.
 

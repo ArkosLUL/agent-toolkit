@@ -2,6 +2,7 @@
 name: compact-docs-writer
 description: Draft, rewrite, or refine a doc for maximum token economy without losing any rule or intent. Use for docs kept in version control and regularly re-read by agents; skip throwaway docs like plans.
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
+model: sonnet
 license: MIT
 metadata:
   version: "1.6"
