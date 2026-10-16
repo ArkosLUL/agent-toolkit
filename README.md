@@ -172,6 +172,8 @@ installed separately from the skills.
   project's planning directory, following a certain structure.
 - **[read-other-repos-governing-docs](./rules/read-other-repos-governing-docs.md)** — before
   editing another repo's files, read and follow that repo's governing docs — they don't auto-load.
+- **[right-size-subagents](./rules/right-size-subagents.md)** — spawn subagents only for
+  substantial pieces of work, never one per small step the current agent can do itself.
 - **[self-contained-docs](./rules/self-contained-docs.md)** — keep planning and design docs, and
   prompts for another session, concise and executable by a fresh session with no prior context,
   writing the prompts via [prepare-prompt](./skills/prepare-prompt/SKILL.md).
