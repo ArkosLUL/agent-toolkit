@@ -19,53 +19,68 @@ Tools to create and continuously improve the skills and docs your agents rely on
   economy.
 - **[compact-skill-creator](./skills/compact-skill-creator/SKILL.md)** — create or edit skills,
   keeping them lean and efficient.
-- **[self-improve](./skills/self-improve/SKILL.md)** — capture a lesson into the skill or doc that
-  governs it, so mistakes aren't repeated and agents keep getting better at the project.
+- **[self-improve](./skills/self-improve/SKILL.md)** — capture a lesson into the skill, doc or check
+  that governs it, so mistakes aren't repeated and agents keep getting better at the project.
 
 ### Context & memory hygiene
 
 Maintenance to run from time to time, keeping your setup tidy and your context sharp.
 
 - **[agentify-project](./skills/agentify-project/SKILL.md)** — make a project agent-ready by
-  converging it toward a canonical agent-neutral structure: a lean AGENTS.md index with
-  progressive disclosure, shared skills, and gitignore hygiene. Re-runnable, and doubles as an
-  audit.
+  converging it toward a canonical agent-neutral structure (a lean AGENTS.md index with
+  progressive disclosure, shared skills, gitignore hygiene). Re-runnable, and doubles as an audit.
 - **[context-checkup](./skills/context-checkup/SKILL.md)** — audit what auto-loads into a
   session's context and spot what can be trimmed to reduce startup tokens.
   [Why this is important](https://medium.com/engineering-in-the-age-of-ai/keep-your-ai-agents-context-window-sharp-7255d83a8949).
-- **[memory-doctor](./skills/memory-doctor/SKILL.md)** — clean up the memory your agents keep
-  auto-accumulating, moving the relevant parts to the right place.
+- **[memory-doctor](./skills/memory-doctor/SKILL.md)** — drain the memory your agents keep
+  auto-accumulating, block by block, moving each entry to the right place or archiving it.
   [More about memory-doctor](https://medium.com/engineering-in-the-age-of-ai/keep-your-ai-agents-memory-clean-and-organized-with-memory-doctor-a79f7174f257).
 
 ### Task workflow
 
 A daily routine for any programming task, following the
 [RPAC workflow](https://medium.com/engineering-in-the-age-of-ai/the-refine-plan-act-pattern-for-agentic-ai-coding-59ee013e4427):
-fetch a ticket, refine it, plan it, split the plan into small tasks, then let a fresh session
-execute them one at a time and consolidate the changes.
+fetch a ticket, refine it, harden it, plan it, harden it again, split the plan into small tasks,
+then let a fresh session execute them one at a time and consolidate the changes.
 
 - **[fetch-ticket](./skills/fetch-ticket/SKILL.md)** — download a ticket from any tracker
   (e.g. GitHub, Jira, Azure DevOps) and save it as a self-contained markdown file.
 - **[attach-to-ticket](./skills/attach-to-ticket/SKILL.md)** — save a pasted screenshot, a file
   or a URL beside a fetched ticket and reference it from the ticket file, e.g. to fill an
   attachment the fetch could not download.
+- **[grill-me](./skills/grill-me/SKILL.md)** — get interviewed relentlessly about a plan, design
+  or idea, one question at a time, each with a recommended answer, until every branch of the
+  decision tree is resolved; ends with a paste-ready list of the settled decisions. Adapted from
+  [Matt Pocock's grill-me](https://github.com/mattpocock/skills) (MIT, copyright 2026 Matt Pocock).
 - **[refine-ticket](./skills/refine-ticket/SKILL.md)** — define the "what" of a task: validate the
   ticket — or a raw idea you want to brainstorm — against the codebase, settle open decisions
-  together, and save a self-contained requirements doc a fresh session can pick up.
+  together, and save a self-contained requirements doc a fresh session can pick up. Takes a
+  fetched ticket file, or a ticket URL a subagent fetches first.
 - **[create-implementation-plan](./skills/create-implementation-plan/SKILL.md)** — define the
   "how" of a task: turn the requirements into an implementation plan, settling the technical
   decisions together, then save it for a fresh session to execute.
+- **[harden-artifact](./skills/harden-artifact/SKILL.md)** — harden a requirements doc or a plan
+  before the next phase picks it up: a fresh-context reviewer tests every deviation from the
+  ticket and every claim against the code and related tickets, the session challenges each
+  finding, and proven mistakes get fixed in the document (say `autoaccept` to skip the asks for
+  those). Findings that reveal a durable lesson end in an offer to run self-improve, when
+  installed.
 - **[split-plan-tasks](./skills/split-plan-tasks/SKILL.md)** — break a plan into individually
   reviewable tasks grouped into PR-sized batches, appended to the plan file for a fresh session to
   execute one at a time.
+  [Why not execute the full plan at once](https://medium.com/engineering-in-the-age-of-ai/do-not-execute-the-full-plan-break-it-down-step-by-step-2e0ba30ddf73).
 - **[execute-plan-tasks](./skills/execute-plan-tasks/SKILL.md)** — execute one task of that
   breakdown at a time: implement it, verify it, tick it off in the plan, and hand it back for
-  review before the next.
+  review before the next; when a group is done, hand it to self-review (if installed) before the
+  next group starts. A task whose approach fails twice, or needs reshaping, stops unticked with a
+  hand-off to re-plan or harden the plan (if installed).
 - **[create-manual-test-instructions](./skills/create-manual-test-instructions/SKILL.md)** —
-  derive manual test steps from a ticket or requirements file, useful for the developer or QA.
+  derive manual test steps from a ticket or requirements file, or from a code change (branch,
+  PR, commit range, diff), useful for the developer or QA.
 - **[handover](./skills/handover/SKILL.md)** — package a finished change for its reviewers:
-  what it does and why, the decisions and plan deviations worth knowing, and a review guide —
-  paste-ready as the PR description. [More about handover](https://medium.com/engineering-in-the-age-of-ai/the-missing-step-in-agentic-coding-the-handover-d1963c3d2c1d).
+  what it does and why, the decisions and plan deviations worth knowing, a review guide, and a
+  diagram or tree wherever the diff alone hides the change's shape — paste-ready as the PR
+  description. [More about handover](https://medium.com/engineering-in-the-age-of-ai/the-missing-step-in-agentic-coding-the-handover-d1963c3d2c1d).
 - **[prepare-prompt](./skills/prepare-prompt/SKILL.md)** — write the prompt that hands this
   session's work to a fresh session — what exists, what is open, what to do and in what form, the
   facts it cannot derive — as short as the next session allows.
@@ -75,32 +90,41 @@ execute them one at a time and consolidate the changes.
 Review helpers that check the codebase while assisting with code or ticket reviews.
 
 - **[fetch-pr-review](./skills/fetch-pr-review/SKILL.md)** — collect the comments left by other
-  reviewers on your PR and save them into a markdown doc, ready to address (or push back on), for
-  example via refine-pr-review.
+  reviewers on your PR and save them into a markdown doc, pinned to the PR head, ready to address
+  (or push back on), for example via refine-pr-review.
 - **[refine-pr-review](./skills/refine-pr-review/SKILL.md)** — go through a fetched PR review
-  together, comment by comment — address, partial, or push back — drafting the replies, turning
-  the accepted changes into a requirements doc, and recording the durable lessons, which
-  self-improve persists when installed.
-- **[review-code-assistant](./skills/review-code-assistant/SKILL.md)** — assist you in reviewing a
-  PR or branch.
+  together, comment by comment — address, partial, or push back (or say `autoaccept` to let the
+  agent decide, asking only when unsure) — drafting the replies, turning the accepted changes into a
+  requirements doc, and recording the durable lessons, which self-improve persists when installed; a
+  small change set and the lessons can be handed to subagents from the same session. Takes the
+  fetched file, or a PR URL a subagent fetches first.
+- **[extract-pr-review-rules](./skills/extract-pr-review-rules/SKILL.md)** — mine the conventions
+  your reviewers actually enforce out of every PR review comment in a repo, triage them with you in
+  one batch, and persist them through self-improve into the project's topic docs, so each rule
+  loads only with its subject; later runs resume from a checkpoint and read only the new comments.
+- **[review-code-assistant](./skills/review-code-assistant/SKILL.md)** — prepare a review of a PR
+  or branch with you: the diff the platform shows, the project's conventions run as a checklist,
+  and candidate comments in diff order, read-only and never posted.
 - **[maintainer-review](./skills/maintainer-review/SKILL.md)** — review someone else's PR as the
   maintainer deciding whether it merges: every prior comment walked, every claim verified, then
   comment, approve or fix the contributor's branch on your go-ahead.
+  [How open source projects can cope with AI slop](https://medium.com/engineering-in-the-age-of-ai/how-open-source-projects-can-cope-with-ai-slop-9ca7b015602e).
 - **[review-ticket](./skills/review-ticket/SKILL.md)** — triage a ticket or ticket set before
-  anyone picks it up, saving a review with a feature walkthrough and the decisions to raise with
-  the team.
+  anyone picks it up, saving a review with a feature walkthrough and the questions worth raising
+  with the team.
 - **[verify-understanding](./skills/verify-understanding/SKILL.md)** — explain the feature back
-  in your own words before building it: a teach-back conversation over a saved ticket review that
+  in your own words before building it: a teach-back conversation over its ticket review that
   probes and corrects until you are ready to implement.
 - **[check-ticket-implementation](./skills/check-ticket-implementation/SKILL.md)** — check how
-  much of a ticket is already implemented in the code, marking each requirement as done, partial,
-  or not done in a human-readable status report.
+  much of a ticket is already implemented in the code, saving a per-requirement status report
+  (done, partial, not done, or not verifiable).
 - **[fresh-eyes-review](./skills/fresh-eyes-review/SKILL.md)** — let an agent with a fresh
-  perspective review a changeset and report its findings back to the main session. [Read more about fresh-eyes-review](https://medium.com/engineering-in-the-age-of-ai/more-powerful-ai-reviews-with-fresh-eyes-bfad221748c0)
+  perspective review a changeset and report its findings back to the main session. [Read more about fresh-eyes-review](https://medium.com/engineering-in-the-age-of-ai/more-powerful-ai-reviews-with-fresh-eyes-bfad221748c0).
 - **[self-review](./skills/self-review/SKILL.md)** — get your changeset merge-ready before
   requesting review: a fresh-context reviewer checks it as a maintainer would, you answer every
   finding (or say `autoaccept` to let the agent decide), and a compact report for the PR proves
-  the review happened.
+  the review happened. Findings that reveal a durable lesson end in an offer to run self-improve,
+  when installed.
   Projects can tune the review via an optional `.agents/docs/self-review-rules.md`.
 
 ### Talking to humans
@@ -108,16 +132,18 @@ Review helpers that check the codebase while assisting with code or ticket revie
 Wording for what the agent writes to people, whether the user in the session or other humans.
 
 - **[explain-in-simple-language](./skills/explain-in-simple-language/SKILL.md)** — word
-  explanations, recaps, and questions to the user so they are understood on the first read,
-  without dumbing them down or hiding that an agent wrote them.
+  explanations, recaps, questions to the user, and documents humans read so they are understood
+  on the first read, without dumbing them down; voice stays with the caller.
 - **[use-conversational-language](./skills/use-conversational-language/SKILL.md)** — the voice for
-  text that should read as if a person typed it, used by the review skills for comments and
-  replies and by rules for texts other people read and code comments.
+  text that should read as if a person typed it, layered on explain-in-simple-language; used by
+  the review skills for comments and replies and by rules for texts other people read and code
+  comments.
 
 ### Code checks
 
-- **[run-nx-checks](./skills/run-nx-checks/SKILL.md)** — run format, lint, test, and build on the
-  affected projects of an Nx workspace and fix unambiguous failures.
+- **[run-nx-checks](./skills/run-nx-checks/SKILL.md)** — run format, lint, typecheck, test, and
+  build on the affected projects of an Nx workspace and fix unambiguous failures, reporting every
+  edit it made.
 
 ### How to install the skills
 
@@ -163,13 +189,14 @@ installed separately from the skills.
   skill before writing or editing a governing doc, so it stays compact.
 - **[git-read-only-by-default](./rules/git-read-only-by-default.md)** — never commit, push, merge,
   or otherwise write to git without an explicit instruction.
-- **[no-ai-attribution](./rules/no-ai-attribution.md)** — no AI co-author trailers on commits and
-  no "Generated with" footers on PRs.
+- **[no-ai-attribution](./rules/no-ai-attribution.md)** — no AI co-author trailers, "Generated with"
+  footers, session links or trailers, or other AI-attribution lines on commits and PRs.
 - **[no-nonsense-comments](./rules/no-nonsense-comments.md)** — write only code comments that
   still make sense to a future reader with zero context, prefer no comment over a low-value one,
   and voice them via [use-conversational-language](./skills/use-conversational-language/SKILL.md).
 - **[plans-directory](./rules/plans-directory.md)** — save plans and similar documents under the
-  project's planning directory, following a certain structure.
+  project's planning directory, following a certain structure; one per repository, resolved to the
+  main checkout from a linked worktree.
 - **[read-other-repos-governing-docs](./rules/read-other-repos-governing-docs.md)** — before
   editing another repo's files, read and follow that repo's governing docs — they don't auto-load.
 - **[right-size-subagents](./rules/right-size-subagents.md)** — spawn subagents only for
@@ -184,11 +211,11 @@ installed separately from the skills.
   read sound natural, and get the user's go-ahead on the wording before publishing the texts it
   names.
 - **[write-simple-explanations](./rules/write-simple-explanations.md)** — word questions,
-  explanations, and recaps to the user via
+  explanations, recaps to the user, and documents humans read via
   [explain-in-simple-language](./skills/explain-in-simple-language/SKILL.md).
 
-One more rule for non-English speakers ships as a copy-paste snippet rather than a file, since it 
-needs the language filled in — [use-my-mothertongue](./docs/use-my-mothertongue-rule.md) makes  
+One more rule for non-English speakers ships as a copy-paste snippet rather than a file, since it
+needs the language filled in — [use-my-mothertongue](./docs/use-my-mothertongue-rule.md) makes
 your agent talk to you in your language while everything it writes into the project stays English.
 
 ### How to install the rules
@@ -218,20 +245,36 @@ Other adapters, selecting individual pieces, and the OpenPack manifest are cover
 
 ## Artifact relationships
 
-Some skills and rules form a workflow or rely on each other. Hard dependencies are encoded in
-[`openpack.json`](openpack.json); suggested next steps live in the skill text.
+Solid arrows are the `requires` pairs declared in [`openpack.json`](openpack.json); dotted "when
+available" arrows are optional siblings a skill uses when present, as a next-phase hand-off or an
+in-run call; dotted "informs" arrows are rules shaping a skill's output.
 
 ```mermaid
 flowchart TD
-  fetch_ticket["fetch-ticket"] --> refine["refine-ticket"]
-  fetch_ticket --> attach["attach-to-ticket"]
-  attach --> refine
-  fetch_pr["fetch-pr-review"] --> refine_pr["refine-pr-review"]
+  fetch_ticket["fetch-ticket"] -. when available .-> refine["refine-ticket"]
+  fetch_ticket -. when available .-> attach["attach-to-ticket"]
+  attach -. when available .-> refine
+  fetch_pr["fetch-pr-review"] -. when available .-> refine_pr["refine-pr-review"]
   refine_pr --> refine
-  refine_pr --> plan
+  refine_pr -. when available .-> plan
   refine_pr --> express["use-conversational-language"]
   review_code["review-code-assistant"] --> express
+  review_code --> simple["explain-in-simple-language"]
   self_review["self-review"] --> fresh_eyes["fresh-eyes-review"]
+  self_review -. when available .-> self
+  simple -. when available .-> self
+  harden["harden-artifact"] --> fresh_eyes
+  harden -. when available .-> plan
+  harden -. when available .-> manual
+  harden -. when available .-> split
+  harden -. when available .-> execute
+  refine -. when available .-> harden
+  refine -. when available .-> fetch_ticket
+  refine_pr -. when available .-> fetch_pr
+  refine_pr -. when available .-> harden
+  plan -. when available .-> harden
+  harden -. when available .-> simple
+  harden -. when available .-> self
   maintainer_review["maintainer-review"] --> review_code
   maintainer_review --> fresh_eyes
   maintainer_review --> express
@@ -239,16 +282,29 @@ flowchart TD
   nonsense_rule["no-nonsense-comments rule"] --> express
   review_ticket["review-ticket"] --> fetch_ticket
   review_ticket --> express
-  review_ticket --> verify_understanding["verify-understanding"]
-  review_ticket --> refine
-  verify_understanding --> refine
+  review_ticket --> simple
+  maintainer_review --> simple
+  check_impl --> simple
+  manual --> simple
+  review_ticket -. when available .-> verify_understanding["verify-understanding"]
+  review_ticket -. when available .-> refine
+  verify_understanding -. when available .-> refine
+  verify_understanding -. when available .-> review_ticket
+  review_ticket -. when available .-> check_impl
+  review_ticket -. when available .-> attach
   check_impl["check-ticket-implementation"] --> fetch_ticket
-  refine --> manual["create-manual-test-instructions"]
-  refine --> plan["create-implementation-plan"]
-  plan --> split["split-plan-tasks"]
+  refine -. when available .-> manual["create-manual-test-instructions"]
+  refine -. when available .-> plan["create-implementation-plan"]
+  refine -. when available .-> express
+  refine -. when available .-> attach
+  plan -. when available .-> split["split-plan-tasks"]
   split --> execute["execute-plan-tasks"]
-  plan --> handover["handover"]
+  execute -. when available .-> self_review
+  execute -. when available .-> plan
+  execute -. when available .-> harden
+  self_review -. when available .-> handover["handover"]
   handover --> express
+  express --> simple
   simple_rule["write-simple-explanations rule"] --> simple["explain-in-simple-language"]
   refine -. when available .-> simple
   plan -. when available .-> simple
@@ -259,15 +315,22 @@ flowchart TD
   compact -. when available .-> simple
   memory_doctor -. when available .-> simple
   agentify["agentify-project"] -. when available .-> simple
+  agentify -. when available .-> self
+  grill_me["grill-me"] -. when available .-> simple
   self_review -. when available .-> simple
   agentify -. when available .-> compact_docs
+  agentify -. when available .-> memory_doctor
+  agentify -. when available .-> context_checkup["context-checkup"]
+  context_checkup -. when available .-> agentify
+  context_checkup -. when available .-> memory_doctor
 
   self_rule["self-improve-on-correction rule"] --> self["self-improve"]
   self --> compact["compact-skill-creator"]
   self --> compact_docs["compact-docs-writer"]
   compact --> compact_docs
   memory_doctor["memory-doctor"] --> self
-  refine_pr --> self
+  extract_pr["extract-pr-review-rules"] --> self
+  refine_pr -. when available .-> self
   compact_gov["compact-governing-docs rule"] --> compact
   compact_gov --> compact_docs
 
@@ -282,6 +345,7 @@ flowchart TD
   plans_rule -. informs .-> check_impl
   plans_rule -. informs .-> handover
   plans_rule -. informs .-> self_review
+  plans_rule -. informs .-> extract_pr
 
   docs_rule["self-contained-docs rule"] --> prepare_prompt["prepare-prompt"]
   docs_rule -. informs .-> fetch_ticket

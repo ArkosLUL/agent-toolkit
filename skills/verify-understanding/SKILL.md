@@ -1,11 +1,11 @@
 ---
 name: verify-understanding
-description: Verify the engineer is ready to implement a feature — a teach-back conversation over a .TICKET-REVIEW.md where they explain the feature in their own words and the agent probes and corrects.
+description: Verify the engineer is ready to implement a feature through a teach-back conversation over its ticket review.
 disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.5"
 ---
 
 # Verify understanding
@@ -20,7 +20,16 @@ state kept between runs.
 ## Input
 
 A `.TICKET-REVIEW.md`. Read it and the ticket files and parent it links. A reference that exists
-only as a tracker URL (no local file) may be fetched read-only at conversation time.
+only as a tracker URL (no local file) may be read from the tracker at conversation time. A ticket
+with a newer `-vN` fetch beside the one the review read has likely overtaken it: say so, read the
+newest ticket files, and treat the review's open questions as possibly answered there. Then look
+for a `.TICKET-REVIEW.md` under the newest ticket file's base, flat beside it or inside its `-vN/`
+directory: one that exists and is not the input → say so and run the conversation from it, the
+given review at most context; none → the overtaken handling stands. The `.REQUIREMENTS.md` of the
+newest ticket file's base (none: the ticket's latest across `-vN` versions) is read for its
+Overrides, which win over the ticket text.
+Given a ticket file and no review, never improvise one: say a review is needed and stop, handing
+off `/review-ticket <ticket-file>` (format at the close) when review-ticket is available.
 
 ## The conversation
 
@@ -40,8 +49,10 @@ element with its user-facing term in parentheses — "the client area (klantport
 
 Done when the user has correctly produced — corrections absorbed — the journey, why the feature
 exists, and every input ticket's contribution: enough to start implementing. Close with a short
-wrap-up naming anything that stayed shaky, then point at `/refine-ticket <ticket-file>` per
-ticket, in the set's suggested execution order.
+wrap-up naming anything that stayed shaky, then, only when refine-ticket is available, hand off
+refining each ticket, in the set's suggested execution order, as its own fenced block under a label
+naming the ticket, holding `/refine-ticket <ticket-file>`, after one line saying to run one in a
+fresh session or after clearing this one (`/clear` is only the example).
 
 ## Boundaries
 

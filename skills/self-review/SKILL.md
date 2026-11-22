@@ -1,11 +1,11 @@
 ---
 name: self-review
-description: Self-review a changeset until merge-ready — a fresh-context reviewer checks it as a maintainer would, the author answers every finding, and a compact report for the PR proves the review happened.
+description: Self-review your changeset until merge-ready, with a fresh-context reviewer and a compact report for the PR.
 disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "0.12"
+  version: "1.2"
 ---
 
 # Self-review
@@ -33,8 +33,9 @@ blindness, so someone else's PR has nothing to escape and belongs to `maintainer
    are part of the change or deliberate local-only tweaks (build config, data paths), the latter
    excluded from the diff (pathspec) and named in a procedural caveat — exclusion drops the whole
    path, so a tweak atop a changed file the author stashes first; untracked files likewise, and
-   since the diff can't see them, those that belong the author `git add`s first — a forgotten one
-   ships unreviewed later. The reports this skill writes need no sorting and are always excluded.
+   since the diff can't see them, those that belong the author `git add`s first (under autoaccept,
+   the agent — Disposition walk) — a forgotten one ships unreviewed later. The reports this skill
+   writes need no sorting and are always excluded.
    Nothing beyond the tip reviewed → **pinned** to its SHA; otherwise **unpinned** — reviewed,
    but with no SHA for a maintainer to check the pushed head against, until stamped. Pinned is
    preferable, so suggest committing first when the work is ready for it — never insist, the
@@ -75,8 +76,10 @@ it runs without its confirmation step — with:
 
 - an intent statement — one or two sentences distilled from the task's ticket or requirements
   when the planning home holds them, never the document itself (it carries the author rationale
-  excluded below), else derived from the branch name and commit subjects; derivation yielding
-  noise (`wip` commits, opaque names) → ask the author for a one-liner, proposing a draft.
+  excluded below); else the open PR's title and description, plus the titles of the issues it
+  links when the forge tooling offers them, distilled the same way; else derived from the branch
+  name and commit subjects; derivation yielding noise (`wip` commits, opaque names) → ask the
+  author for a one-liner, proposing a draft.
   Either way, state the intent used — the author must see what the change is judged against;
 - excluded paths: the planning home and the reports — author rationale and past dispositions must
   never reach the reviewer. Planning files the changeset itself touches ship in the PR, so they
@@ -89,8 +92,7 @@ it runs without its confirmation step — with:
   committed files;
 - the grounded bar: a finding exists only with a nameable concrete failure, violated rule, or
   redundancy — hedged speculation is out, zero findings is a valid outcome;
-- an instruction to the reviewer to report back the harness and model it ran on, and whether it
-  covered every changed file in its scope — naming any it didn't.
+- an instruction to the reviewer to report back the harness and model it ran on.
 
 Done when the reviewer has returned its findings — possibly none — its provenance, and its
 coverage.
@@ -106,7 +108,9 @@ One finding at a time, recommending a disposition with a one-line why, worded vi
 offered as visibly as the dispositions themselves, never left an implicit escape hatch. Anything
 the author says that isn't a disposition is discussion, not a decision: answer the question, check
 the code, revise the recommendation, do what they ask with the finding — then the walk returns to
-that same finding, still open. Three dispositions close one:
+that same finding, still open. Before recommending or applying a fix, read the lines the finding
+cites with the whole function or section around them — reviewers misread code too, and a fix taken
+on trust can be disproved a round later. Three dispositions close one:
 
 - **fix** — apply it to the working tree now; committing stays the author's move. Submission
   metadata (PR title, description, commit subjects) the agent only drafts — applying it is the
@@ -132,8 +136,10 @@ line with the why — a dismissal with the agent's reason, a deferral as a note 
 ticket or comment text drafted in the session and the finding listed at Wrap up for filing. Only a
 fix that would reshape the change (a redesign, scope beyond the finding) still asks. Later rounds
 start at once on the working tree, the commit proposal moving to Wrap up; asks before the walk
-(target, intent) stand. The report gains a procedural caveat naming where it began
-(`Dispositions auto-accepted from round 1, finding 3`).
+(target, intent) stand, except step 2's untracked files: the agent sorts them itself and `git add`s
+those that belong, naming them in a procedural caveat — staging only, committing stays the
+author's. The report gains a procedural caveat naming where it began
+(`Dispositions decided by the agent from round 1, finding 3`).
 
 Done when every finding of the round is dispositioned and diff and metadata re-hashed as in steps
 3 and 4.
@@ -263,10 +269,25 @@ the PR — unless the project rules file says otherwise; a reminder to run the p
 checks (build, lint, tests) before pushing — this skill never runs them; and that the pushed head
 must match the reported SHA: unpinned → commit, then re-invoke to stamp; any later commit or
 metadata edit → the same re-invocation: a stamp when the content held, its changed metadata
-reviewed alone, else a re-run; after autoaccept, also the commit proposal (Rounds) and the
-auto-deferred findings to file. Done when all are printed.
+reviewed alone, else a re-run; after autoaccept, also the commit proposal (Rounds) and, first of
+all, the findings as one bullet per disposition, empty ones omitted — each finding in a few words
+with its number and the why, a deferred one also with what to file:
+
+- Fixed (<count>): …
+- Deferred (<count>): …
+- Dismissed (<count>): …
+
+Fixed or deferred findings sharing a cause that a governing skill or doc covers, or should — a
+rule missing, or present yet not followed — are a lesson: when `self-improve` is available, print
+it in one line with its target and offer to run it — never run it unasked, never put it in the
+report. One-off slips earn no offer.
+
+Done when all are printed.
 
 ## Boundaries
 
-- Files written: the report, and the fixes the author approved during the walk — nothing else.
-- Read-only git plus `git fetch`; no commit, push, or PR operation — publishing is the author's.
+- Files written, scratch aside: the report, and the fixes the author approved during the walk —
+  nothing else.
+- Read-only git plus `git fetch` and, under autoaccept, `git add` of step 2's untracked files; no
+  commit, push, or PR operation unless the author explicitly asks — publishing is the author's
+  call.

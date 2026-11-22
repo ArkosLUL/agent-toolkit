@@ -20,5 +20,12 @@ Where the directory already holds planning documents, match their layout and nam
 Related tickets that hang off one parent/epic may instead share that parent's directory, each
 document keeping its own `<id>-<slug>` base.
 
+The planning directory is one per repository, not per checkout. From a linked git worktree (`git
+rev-parse --git-common-dir` is not `.git`), a gitignored planning directory lives in the main
+checkout — the first line of `git worktree list` — never in the worktree, where a fresh copy
+silently forks the task's docs. Cannot write there (sandbox, permissions) → ask, e.g. for one
+unsandboxed write; the copy is never the fallback. A tracked one is the branch's own and stays in
+the worktree.
+
 Plan mode blocks writes, so a plan can only be saved once ExitPlanMode is approved: write it there
 first, before any implementation work.

@@ -135,6 +135,16 @@ You can also use the [skills.sh](https://skills.sh/) installer to install the sk
 npx skills add eai-org/agent-toolkit
 ```
 
+`--skill` installs only the skills it names, which may be several:
+
+```sh
+npx skills add eai-org/agent-toolkit --skill self-review fresh-eyes-review
+```
+
+It does not resolve dependencies, so also name the skills each one requires, listed in
+[`openpack.json`](../openpack.json): installed alone, `self-review` cannot load
+`fresh-eyes-review`.
+
 ## Install via Claude Code plugin marketplace
 
 Add the marketplace, then install the toolkit:
@@ -146,6 +156,17 @@ Add the marketplace, then install the toolkit:
 
 All skills install together, namespaced as `/agent-toolkit:<skill>` (for example
 `/agent-toolkit:memory-doctor`).
+
+Each commit on the default branch is a new version. Update from a shell:
+
+```sh
+claude plugin marketplace update agent-toolkit
+claude plugin update agent-toolkit@agent-toolkit
+```
+
+A running session keeps its loaded copy; the update loads in a new session or after
+`/reload-plugins`. For background updates, turn on the marketplace's auto-update
+([auto-update.md](./auto-update.md#notes)).
 
 ## Install via agentwheel
 

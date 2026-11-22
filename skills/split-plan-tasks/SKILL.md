@@ -1,11 +1,11 @@
 ---
 name: split-plan-tasks
-description: Split a plan into small, individually reviewable tasks grouped into PR-sized batches, appended as a task section at the end of the plan file.
+description: Split a plan into PR-sized groups of small, reviewable tasks appended to the plan file.
 disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "0.4"
+  version: "0.7"
 ---
 
 # Split plan into tasks
@@ -32,7 +32,8 @@ Done when the plan is read and, where a section already existed, the user has ch
 - **Task** — the smallest chunk that leaves the project building and its tests passing, so it can be
   reviewed and committed on its own. Steps that only make sense together are one task, never two —
   building alone isn't the test: a step that only re-runs a generator (API clients, specs,
-  snapshots) lands with the change it regenerates.
+  snapshots) lands with the change it regenerates, and a step whose test must fail before the fix
+  is written lands with that fix.
 - **Group** — one PR: independently mergeable, delivering something coherent. Order the groups and
   state each one's dependency on earlier groups.
 - Respect the plan's ordering: a task never precedes what it depends on.
@@ -66,7 +67,7 @@ At the end of the plan file — the only edit made:
 - [ ] **1.1 <short imperative>** — steps 2–3
   - *Done when* <what to run or look at to confirm it landed>
   - *Satisfies* AC-1, AC-4
-  - *Commit* `<suggested subject>`
+  - *Commit* `<subject in the repo's commit style>`
 ```
 
 *Try it* goes only on the first group that leaves the app exercisable.
@@ -75,28 +76,18 @@ Done when every task from the approved breakdown is in the file.
 
 ## Close
 
-State the plan's project-relative path and the tally (tasks, groups). Then hand off as a single
-copy-pasteable launch command — session name and prompt combined, in the launch syntax of the agent
-tool in use (vendor-agnostic — `claude` below is only the example), naming the session
-`execute-tasks-<slug>` after the plan's slug:
-
-```
-claude --name execute-tasks-<slug> "/execute-plan-tasks <plan-path>"
-```
-
-Then offer the alternative — clearing the current session instead (vendor-agnostic — `/clear` is
-only the example):
-
-OR /clear and run:
+State the plan's project-relative path and the tally (tasks, groups). Then hand off as one fenced
+block holding the bare prompt, after one line saying to run it in a fresh session or after
+clearing this one (`/clear` is only the example):
 
 ```
 /execute-plan-tasks <plan-path>
 ```
 
-Done when the path, the tally, and both commands are printed.
+Done when the path, the tally, and the prompt are printed.
 
 ## Boundaries
 
-- The appended section is the only edit: never rewrite the plan's existing content, never touch
-  source files.
+- The task section is the only edit, replaced only when the user chose so in Read the plan; never
+  touch the plan above it, never touch source files.
 - No implementation — the breakdown is the output.

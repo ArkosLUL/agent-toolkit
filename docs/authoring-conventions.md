@@ -12,6 +12,15 @@ New skills ship at version `0.1` as a trial; bump to `1.0` only after a successf
 Every other change bumps the last component, unless an uncommitted bump is already pending or the
 branch already raised it against `main`.
 
+`.claude-plugin/plugin.json` and its marketplace entry carry no `version` on purpose: installs then
+track the commit SHA, so every push is an update. Ignore the missing-version warning from
+`claude plugin validate`.
+
+## Run-time cost
+
+Steps that spend tokens at run time (searches, file reads, subagents, extra passes) fire only where
+needed and stay bounded; anything broader needs the user's explicit request.
+
 ## Multi-agent quirks
 
 Skills with `disable-model-invocation: true` also need `type: flow`, or Kimi Code hides them even
@@ -20,11 +29,43 @@ from manual invocation.
 Never put a `:` in a skill description — `: ` in the unquoted value breaks strict YAML parsers
 (e.g. Copilot's); avoid the character entirely instead of quoting.
 
+refine-ticket, refine-pr-review, create-implementation-plan and create-manual-test-instructions
+say "Invoke manually only" in the description and carry no `disable-model-invocation` flag on
+purpose: sibling skills must be able to start them. Do not add the flag.
+
+## Next-phase hand-off
+
+A skill that ends by handing work to another skill prints each next-phase option once, as its own
+fenced block holding the bare prompt (`/refine-ticket <path>`), never an agent launch command, under
+a short label saying what the option is and when to pick it; among alternatives, labels after the
+first printed start "or" ("Execute the plan:", then "or split it into tasks first, for small
+reviewable increments:"), while a further step rather than an alternative keeps a plain label, and
+a lone option needs none. One line before the blocks says to run one in a fresh session or after
+clearing this one (`/clear` only the example). An option naming an optional sibling is printed only
+when that skill is available.
+
+When the harness has subagents and a next phase needs no decision the user has not taken (a small
+mechanical change set, no open question), the skill may lead with one short sentence offering to
+run that phase as subagents from the current session, each with a defined brief, a report of its
+result (`done`, or one line per item it handled) or `blocked`, and the skill-level `autoaccept`
+on; nothing is spawned before the user's yes, and the line before the blocks then starts "Or".
+
 ## Markdown
 
 Wrap prose lines at the `max_line_length` in `.editorconfig`. Never break code (fenced blocks or
 inline backtick spans — a command stays on one line even past the limit), tables, URLs, links, or
 YAML frontmatter values to satisfy it.
+
+## Checks
+
+Before shipping a skill, run `skills/compact-skill-creator/scripts/check-skill.sh <skill-dir>`
+(wrap, links, frontmatter, version at HEAD and merge base); any other doc goes through
+`skills/compact-docs-writer/scripts/check-doc.sh <file>`. The merge-base version is taken against
+a base ref resolved offline — `CHECK_SKILL_BASE`, else the remote-HEAD symref of `upstream` then
+`origin`, else the sole candidate among main, master, develop, development — and the version line
+names the ref it used; `base unknown` means set the override. Both scripts judge a CRLF file as
+its LF form. `test/compact-skill-creator/run.sh` is their harness: a behaviour change to either
+script adds or extends a fixture there in the same change.
 
 ## Install scripts
 
