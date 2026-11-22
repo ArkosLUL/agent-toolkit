@@ -1,15 +1,23 @@
 ---
 name: no-nonsense-comments
-description: Code comments are written for future readers with no context on our session. No process, no narration, no self-reference, no AI-sounding voice.
+description: Code comments default to none. Durable knowledge goes to the project's docs; the only comment left is a one-line hazard warning, with no narration, self-reference or AI-sounding voice.
 ---
 
-Prefer no comment over a low-value one, template and markup comments included. Every comment must
-still make sense to someone who checked out this branch with zero knowledge of our session. Keep
-comments short: 1 or 2 lines are typically enough, and length itself is an AI tell — when a comment
-outgrows that, keep only the invariant the next editor must not break; the rest goes to the tracker
-or the PR description.
+Default to no comment, template and markup comments included: nothing checks a comment against the
+code, so it rots. Durable knowledge (facts, rationale, decisions, traps, open gaps) goes into the
+project's docs, or the tracker or PR description in a project without docs (never create a docs
+tree just for it). Never into a comment, nor as a pointer to the doc.
 
-Don't write:
+Allowed only:
+- **A hazard warning**, one line, at the exact line where an edit silently breaks something neither
+  the code nor common practice shows: an order that must match an external enum, a call that must
+  come first for a reason invisible here, a workaround for an upstream bug. It states the fact
+  itself; a ticket or spec is cited only alongside it, never in its place.
+- License headers and tool directives (lint suppressions, formatter switches).
+
+Banned, however true or useful:
+- **Descriptions** of a field, enum value, constant, function or type; data annotations (what an id
+  does, where a number came from); section banners; design rationale; commented-out code.
 - **Process / change narration** — "see plan", "as discussed", "now also handles X", "switched from
   Y", "step N", "mirrors/ported from X" (provenance of copied logic), etc
 - **Self-reference** — "I added", "Claude generated", "AI-suggested".
@@ -17,30 +25,18 @@ Don't write:
   override it here" above the override.
 - **Dead context** — references to removed code or earlier iterations.
 - **Future-work pointers & bug write-ups** — follow-up tickets/PBIs, "will be handled in X",
-  roadmap notes, descriptions of a known bug or shortcoming: the tracker owns those, not the
-  source code. A one-line hazard warning with a ticket reference is fine; the bug's mechanics
-  live in the ticket.
+  roadmap notes, descriptions of a known bug or shortcoming: the tracker owns those.
 
-Do write, when it adds value: the non-obvious **why** (trade-offs, constraints, workarounds);
-invariants and assumptions; easily-missed edge cases; external references explaining the code as
-it is (ticket IDs, RFCs, spec sections — never the code the logic was ported from); warnings
-about non-obvious failure or ordering needs.
-"Non-obvious" means beyond a competent dev's common knowledge and not inferable from the code itself
-— standard-practice rationale doesn't qualify, nor does a workaround's why unless the code can't
-reveal it (an upstream bug, a ticket, a hidden side effect).
-
-**Each comment must stand alone.** Where rationale also lives in a doc, the comment states the
-fact itself; a pointer to that doc is not a substitute and does not belong in the code. Cite an
-external reference only alongside the fact, never in place of it.
-
-Comments you do write must sound like a colleague typed them, not an AI: actually invoke the
-`use-conversational-language` skill and follow its conventions — reciting them from memory does
-not count. Not installed: write plain prose instead, no dashes and no AI tells.
+A hazard must make sense to someone who checked out this branch with zero knowledge of our session,
+and sound like a colleague typed it, not an AI: actually invoke the `use-conversational-language`
+skill and follow its conventions — reciting them from memory does not count. Not installed: write
+plain prose instead, no dashes and no AI tells.
 
 Bad: `// Overrides default per plan; previously returned null`
 
-Good: `// Returns empty array for unauthenticated users (see TICKET-1234)`
+Bad: `// Returns empty array for unauthenticated users (see TICKET-1234)`
 
-Test before writing any comment: would a colleague who wrote this change themselves, with zero
-knowledge of our session, have written this comment? If a human author would not have, do not
-write it.
+Good: `// keep in DATA_* order, the core indexes this list by it`
+
+Test before writing any comment: without this line, would the next editor silently break something,
+and would a colleague with zero knowledge of our session have written it? Otherwise, no comment.

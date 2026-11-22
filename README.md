@@ -191,9 +191,9 @@ installed separately from the skills.
   or otherwise write to git without an explicit instruction.
 - **[no-ai-attribution](./rules/no-ai-attribution.md)** — no AI co-author trailers, "Generated with"
   footers, session links or trailers, or other AI-attribution lines on commits and PRs.
-- **[no-nonsense-comments](./rules/no-nonsense-comments.md)** — write only code comments that
-  still make sense to a future reader with zero context, prefer no comment over a low-value one,
-  and voice them via [use-conversational-language](./skills/use-conversational-language/SKILL.md).
+- **[no-nonsense-comments](./rules/no-nonsense-comments.md)** — default to no code comment:
+  durable knowledge goes to the project's docs, and the only comment left is a one-line hazard
+  warning, voiced via [use-conversational-language](./skills/use-conversational-language/SKILL.md).
 - **[plans-directory](./rules/plans-directory.md)** — save plans and similar documents under the
   project's planning directory, following a certain structure; one per repository, resolved to the
   main checkout from a linked worktree.
