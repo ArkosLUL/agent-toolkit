@@ -3,7 +3,7 @@ name: create-implementation-plan
 description: Turn a refined requirements document into a structured implementation PLAN.md a fresh session can execute. Planning only — decides the "how", not the "what". Invoke manually only.
 license: MIT
 metadata:
-  version: "1.24"
+  version: "1.27"
 ---
 
 # Create Implementation Plan
@@ -167,10 +167,11 @@ Structure — five parts:
    this as its done-check and ticks the rest. A "none left" AC (a removal, a doc sweep) carries its
    exact search — each removed name as a whole word, in every form it is written (case and
    separator variants) — with an allow-list of legitimate hits and the hits outside that list it
-   finds on the default branch today, as a regression test is seen failing first (Steps). When the
-   requirements give no search or no hits, the planner runs the search on the default branch and
-   records them here; one that finds none is widened to the forms the name is actually written in,
-   and still none means the AC records that nothing is left to remove.
+   finds today on the base the requirements pin (no pin → the default branch), as a regression
+   test is seen failing first (Steps). When the requirements give no search or no hits, the planner
+   runs the search on that base and records them here; one that finds none is widened to the forms
+   the name is actually written in, and still none means the AC records that nothing is left to
+   remove.
 5. **Decisions log** — a standing instruction copied into the plan for the execution session:
    "When a settled decision deviates from or extends this plan, append one line — the decision
    and its why — to `<id>-<slug>.DECISIONS.md` beside this plan, the moment it's settled." Without
@@ -188,7 +189,9 @@ something is a decision or a mechanical detail, put it in.
 - Do **not** modify any source files. The only file you write is the plan; the checks run while
   working out the approach may leave side outputs (a build folder, a cache) only in scratch space or
   git-ignored paths; one that would write elsewhere is not run.
-- Do **not** start implementing.
+- Do **not** start implementing. A harness step that holds the plan back for review does not end
+  this skill: once the user approves it there ("start", "go"), write the plan to its path and
+  close as below. Implement in this session only when the user asks for exactly that.
 - When preparing the plan from a `*.REQUIREMENTS.md` file, you normally shouldn't need to go back to
   the `*.TICKET.md` — close any gaps with the user instead. Never assume a requirement; ask.
 - Write the plan to disk only after every open question is resolved.
@@ -207,14 +210,15 @@ or after clearing this one (`/clear` is only the example):
    ```
 
 2. "or split it into tasks first, for small reviewable increments:" — when `split-plan-tasks` is
-   available:
+   available (look in the agent's skills and plugin dirs, as manual-only skills are missing from
+   the in-session list):
 
    ```
    /split-plan-tasks .agents/plans/123-report-approval/123-report-approval.PLAN.md
    ```
 
 3. "or harden it first, so a fresh reviewer challenges it before anything is built:" — when
-   `harden-artifact` is available:
+   `harden-artifact` is available, looked up the same way:
 
    ```
    /harden-artifact .agents/plans/123-report-approval/123-report-approval.PLAN.md

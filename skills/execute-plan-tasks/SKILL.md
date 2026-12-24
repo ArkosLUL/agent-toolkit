@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "0.8"
+  version: "0.10"
 ---
 
 # Execute plan tasks
@@ -47,12 +47,13 @@ deviation that touches it are stated.
 - **A copy is not exempt.** A file the plan says to copy or mirror was written for its own
   runtime and tooling: check each setting fits this task's target before copying. A misfit is a
   deviation — settle and log it as above.
-- **Fail-first test** — a step requiring its test to fail before the fix, however the plan words
-  it: write the test, run it and see it fail on the bug (its assertion, or the error the bug
-  raises; a broken import or fixture is no failure seen), only then write the fix; never skip the
-  run because the fix looks obvious. Rework the test within the step until it fails that way; until
-  it does, no fix is written, and a test that cannot be made to fail that way is blocked outright
-  (below). Once the fix is in, rerun the same test and see it pass.
+- **Fail-first test** — only a test of new or fixed behaviour that the plan, the project's docs or
+  the user requires to fail first, in whatever words: write the test, run it and see it fail on the
+  bug (its assertion, or the error the bug raises; a broken import or fixture is no failure seen),
+  only then write the fix; never skip the run because the fix looks obvious. Rework the test within
+  the step until it fails that way; until it does, no fix is written, and a test that cannot be made
+  to fail that way is blocked outright (below). Once the fix is in, rerun the same test and see it
+  pass.
 - Blocked outright — a step the codebase contradicts, an unmet prerequisite — → stop, leave the
   task unticked, report what blocks it; leave the edits made so far in place and list them with
   the blocker, never revert on your own.
@@ -106,9 +107,10 @@ task:", holding the bare prompt:
 ```
 
 When the finished task completes its group, say so first: the group is one PR, so its tasks get
-committed and reviewed before the next group starts. With `/self-review` available, add ahead of
-the next-task block a block labelled "Review the group first:", also when the no-task-left line
-replaces the next-task block:
+committed and reviewed before the next group starts. With `/self-review` available (look in the
+agent's skills and plugin dirs, as manual-only skills are missing from the in-session list), add
+ahead of the next-task block a block labelled "Review the group first:", also when the no-task-left
+line replaces the next-task block:
 
 ```
 /self-review

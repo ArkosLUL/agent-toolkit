@@ -4,7 +4,7 @@ description: Author or refine a skill for maximum token economy without losing i
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 license: MIT
 metadata:
-  version: "1.26"
+  version: "1.30"
 ---
 
 # Compact skill creator
@@ -146,6 +146,8 @@ disclosed doc).
    compaction and removal-audit checks):
    - Wording agent-agnostic? Project coupling contained? Cross-references limited to declared
      dependencies or a real operational benefit?
+   - Made generic from a project-specific skill? Each thing that project's docs supplied (a file
+     path, a limit, the reader's level) has a stated source or a default.
    - Trigger type identified, and the description written to fit it? Test it, reading only the
      description:
      - Mandatory or Self-Evident: write three prompts the skill must fire on and three near
@@ -159,9 +161,10 @@ disclosed doc).
      Reword until all hold.
    - Body consistent with itself? Every "never" and every new rule checked against each step,
      source and bundled script it binds; every advertised input type handled by each step that
-     touches it (a check fitting only one type fails the rest); every write surfaced where its
-     reader looks — when a later phase reads only a document derived from the edited one, the
-     addition reaches that one too.
+     touches it, and every kind of file the skill writes by each check over its output (a check
+     fitting only one fails the rest); every write surfaced where its reader looks — when a later
+     phase reads only a document derived from the edited one, the addition reaches that one too.
+   - Writes files that outlive a session? It says what creates each and what keeps it current.
    - Spawns a subagent, reviewer or fork? Its brief and its return are defined: what it receives,
      what it reports back (paths written, verdicts, blockers, edits made, what it did not check),
      and that it hands nothing off itself. It, or a check, reads a not-yet-applied draft laid out
@@ -176,15 +179,15 @@ disclosed doc).
    - Steps end on checkable, exhaustive completion criteria?
    - [scripts/check-skill.sh](scripts/check-skill.sh) `<skill-dir>` passes on the draft laid out
      as above, with `CHECK_SKILL_AS=<real folder>`? It holds the conventions above that a script
-     can check (wrap, links, frontmatter) and prints the version at HEAD, merge base and working
-     tree for step 6; fix every failure before presenting.
+     can check (wrap, links, frontmatter) and prints the version at HEAD, merge base, working tree
+     and draft for step 6; fix every failure before presenting.
 6. **Present & confirm** through compact-docs-writer (diff + word delta measured from the files,
    applied only on approval). In improve mode the draft **includes a version bump** — the last
    component, unless the author names a value — never a question put to the user. Skip it only
    when the version was already raised, uncommitted or on the branch against its target, verified
    from git (version at HEAD and at the merge base vs working tree), never from session memory:
    the repo may have moved concurrently. A version line saying `base unknown` or `no merge base`
-   never reads as "not bumped": resolve the target as self-review does — the `upstream` remote's
+   never reads as "not bumped": resolve the target — the `upstream` remote's
    default branch when one exists, else `origin`'s, via `git ls-remote --symref <remote> HEAD`;
    offline, the sole existing candidate among `main`, `master`, `develop`/`development` — and
    rerun the script with `CHECK_SKILL_BASE=<ref>`; still unknown → ask the user only which branch

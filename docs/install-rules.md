@@ -9,6 +9,9 @@ agent works on every task — e.g.
 explicitly instructed. That's why the rules are opt-in and never installed implicitly with the
 skills.
 
+A rule that calls a skill expects it to be installed too: [`openpack.json`](../openpack.json) lists
+the pairs under `requires`.
+
 Auto-loaded rule directories (like `~/.claude/rules`) are mostly a Claude Code feature; agents
 without one take a single global `AGENTS.md` instead, so only the skills apply to them.
 
